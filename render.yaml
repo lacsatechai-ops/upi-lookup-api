@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: upi-lookup-api
+    env: python
+    buildCommand: pip install -r requirements_production.txt
+    startCommand: gunicorn production_api:app
+    envVars:
+      - key: DEBUG
+        value: False
+      - key: PORT
+        value: 5000
